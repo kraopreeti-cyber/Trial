@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Open When 💌</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Patrick Hand',cursive;
+background:linear-gradient(135deg,#fff1f5,#fce7f3);}
+/* Letter Animation */
+.letter{
+  display:none;
+  opacity:0;
+  transform:translateY(-20px);
+  transition:0.5s ease;
+}
+
+/* Anniversary Fade */
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+@keyframes fadeOut{
+  from{opacity:1;}
+  to{opacity:0;}
+}
+
+/* RULES + MAIN */
+#rulesPage,#mainPage{
+max-width:800px;
+margin:auto;
+padding:40px;
+}
+
+#mainPage{ display:none; }
+
+.box{
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* Envelope */
+.envelope{
+width:220px;
+height:140px;
+background:white;
+margin:30px auto;
+border-radius:10px;
+position:relative;
+cursor:pointer;
+box-shadow:0 5px 15px rgba(0,0,0,0.15);
+}
+
+.flap{
+position:absolute;
+width:100%;
+height:70px;
+background:#ffb3c6;
+clip-path:polygon(0 0,100% 0,50% 100%);
+transition:0.6s;
+transform-origin:top;
+}
+
+.envelope.open .flap{ transform:rotateX(180deg); }
+
+.label{
+position:absolute;
+bottom:10px;
+width:100%;
+text-align:center;
+font-weight:bold;
+}
+
+.letter{
+display:none;
+background:white;
+padding:30px;
+border-radius:20px;
+margin:20px auto;
+box-shadow:0 10px 30px rgba(0,0,0,0.1);
+font-family:'Dancing Script',cursive;
+font-size:22px;
+white-space:pre-line;
+}
+.letter.show{
+  display:block;
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ANNIVERSARY */
+#anniversary{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.75);
+color:white;
+font-size:32px;
+align-items:center;
+justify-content:center;
+text-align:center;
+z-index:1000;
+}
+</style>
+</head>
+
+<body>
+
+<!-- RULES -->
+<div id="rulesPage">
+<div class="box">
+<h2>Rules for Open When Letters</h2>
+
+1. No peeking. Only open each envelope when the label truly matches the moment.<br><br>
+2. One letter at a time. Read the whole thing before grabbing another one.<br><br>
+3. Tell me when you open one.<br><br>
+4. Take your time. Don’t rush through these.<br><br>
+5. Keep them somewhere safe.<br><br>
+6. If unsure which one to open, pick the closest match.<br><br>
+
+<button type="button" onclick="goMain()">Continue 💕</button>
+</div>
+</div>
+
+<!-- MAIN -->
+<div id="mainPage">
+<h2 style="text-align:center;">Open When 💌</h2>
+<div id="lettersContainer"></div>
+</div>
+
+<!-- ANNIVERSARY -->
+<div id="anniversary">
+Happy one year of friendship Sakhaji ❤️
+</div>
+
+<script>
+
+/* NAVIGATION */
+function goMain(){
+  document.getElementById("rulesPage").style.display="none";
+  document.getElementById("mainPage").style.display="block";
+}
+
+/* ANNIVERSARY */
+window.onload=function(){
+  const popup = document.getElementById("anniversary");
+    popup.style.display="flex";
+    popup.style.animation="fadeIn 1s ease forwards";
+    localStorage.setItem("shown","yes");
+
+    setTimeout(()=>{
+      popup.style.animation="fadeOut 1s ease forwards";
+      setTimeout(()=>{popup.style.display="none";},1000);
+    },5000);
+  }
+};
+
+/* LETTERS — paste ALL your letters here exactly */
+const letters = [
+{
+title:"Open when you are happy",
+content:`Hello my Mr. Handsome,
+If you are reading this matlab mr handsome ki handsomeness badhane ke liye there is a wide smile on ur face😏
+.And agar mere dear happy toh meh extra happy😌.Aab agar koi Kaam ko leke good news hai toh you deserve a party of course🤭.
+zyada hehehe mat karna Jante hai na nazar lag jyati hai😤.
+Even if Kaam ki wajah se happy nhi hai and koi aur reason hai toh Bhi Kya fharak padta hai ji
+Aap maze Kro aaj ..movie Dekho khana khao aap apna favourite …and remember,
+IM SO SO PROUD OF YOU MY DEAR❤️
+Your one and only,
+SAKHIJI💕`
+},
+
+{
+title:"Open when you feel like crying",
+content:`Hello sakhaji🥺
+Aapko pata hai dear,
+Meh jab ye letter likh rahi thi tab mene 2 baar likh ke delete kr diya, ye sochke ki idts aapko iski jarurat padegi
+Ya agar padegi bhi toh aap kabhi open nhi karenge.
+Mujhe hamesha se lagta hai ki ladko ka rona society ne abnormal maan rakha hai.
+Par dear BHAD MEH JAYE SOCIETY
+Roone se bohot bohot zyada better feel hota hai trust me( mujhe bht experience hai😝)
+Pr jokes apart please cry it out its okay ..jo bhi aapko hurt kr raha hai ya pareshan kr raha hai uski badh meh band bajana(obv bajani toh padegi)
+Pr abhi crying is the best option ..let it out
+And if u are comfortable you can text me also ill be there ..in case im not (Im so sorry for that) please cry it out dear or talk to anyone you feel comfortable with ...you will feel better.
+Drink water
+And take care of urself
+My strong boy
+See u dear
+Your sakhiji💕`
+},
+
+{
+ title: "Open when you are mad at me",
+content: `Hello dear🥺 I KNOW YOU'RE MAD AT ME RIGHT NOW, AND IM REALLY SORRY FOR WHATEVER I DID TO UPSET YOU YOUR FEELINGS ARE VALID. AND I WANT TO UNDERSTAND WHAT WENT WRONG SO WE CAN WORK THROUGH IT TOGETHER. TAKE A DEEP BREATH AND LET'S TRY TO COMMUNICATE OPENLY. I DON'T WANT YOU TO HOLD ON TO ANGER OR FRUSTRATION. OUR FRIENDSHIP IS TOO IMPORTANT TO LET MISUNDERSTANDINGS OR MISTAKES COME BETWEEN US PLEASE KNOW THAT I NEVER INTEND TO HURT YOU AND I'M WILLING TO DO WHATEVER IT TAKES TO MAKE THINGS RIGHT. REMEMBER THE GOOD TIMES WE'VE SHARED EVERY FRIENDSHIP HAS ITS UPS AND DOWNS, BUT IT'S HOW WE HANDLE THESE MOMENTS THAT DEFINE US. LET'S USE THIS AS AN OPPORTUNITY TO GROW STRONGER TOGETHER WHEN YOU'RE READY IM HERE TO LISTEN AND TO TALK. IM SORRY DEAR BUT PLEASE TALK TO ME YOUR SAKHIJI💕`, talk: `I UNDERSTAND THAT I MUST BE DIFFICULT NOT HEARING FROM ME RIGHT NOW AND I WANT TO APOLOGIZE FOR NOT BEING THERE AS SOON AS POSSIBLE WHEN YOU NEED SOMEONE TO TALK TO. PLEASE KNOW THAT IT'S NOT BECAUSE I DON'T CARE OR THAT I'M INTENTIONALLY IGNORING YOU. SOMETIMES LIFE GETS BUSY OR OVERWHELMING. AND I MIGHT NOT BE ABLE TO RESPOND AS QUICKLY AS I'D LIKE. BUT THAT DOESN'T MEAN I'M NOT THINKING OF YOU OR THAT I DON'T WANT TO BE THERE FOR YOU. IF YOU NEED SOMEONE TO TALK TO, PLEASE DON'T HESITATE TO REACH OUT TO YOUR FRIENDS OR EVEN TO YOUR MOM. YOU DESERVE TO HAVE SOMEONE TO LEAN ON DURING TOUGH TIMES, AND I WANT YOU TO KNOW THAT YOU'RE NOT ALONE. I'LL DO MY BEST TO GET BACK TO YOU AS SOON AS I CAN. AND IN THE MEANTIME, KNOW THAT YOU'RE IN MY THOUGHTS. TAKE CARE MY DEAR YOUR SAKHIJI💕`, 
+},
+
+{
+title: "open when you are unable to sleep",
+content: `Hello dear🥱 I'm guessing that you already tried to text or call me and I'm already asleep. I don't know whether you need to go to sleep or if it's okay for you to stay up late. but if you need to go to sleep STOP READING THIS AND SLEEP, MY DEAR😤. but I'm sure you'll keep reading anyways. It kinda makes me happy to think that when you couldn't sleep you thought of these letters and decided to read one. so just a little reminder that I miss you so very much. I am so blessed that I got to meet you. We became so close and I'm so so so lucky to have a friend like you. But it's probably late and you should probably get some sleep, sakhaji. I hope that you have the sweetest dreams. Close your eyes and turn off your mind and DONT OVERTHINK about whatever happened that is not making u sleep. Soo jaiye sab thik ho jayega i promise (you trust me right?🥺) Is letter ko padhne ke badh nhi sooye toh dekh lena. Aapko meri kasam soo jaiye dear please. text me or call me tomorrow and tell me everything 🫶 Good night sakhaji❤️ Your sakhiji💕`
+},
+
+{
+title:" open when you need motivation",
+content: `Hello sakhaji😤 Nobody Cares. Work Harder. You're tired? So is everyone. Life's unfair? Welcome to the club. The truth is. people don't care about your excuses: they care about your results. Harsh? Maybe. But it's also freeing. Because once you stop expecting sympathy, you start building self-respect. Work when you don't feel like it. Push when no one claps. Improve because you owe it to yourself, not because someone's watching. The world doesn't stop for your breakdowns. It keeps moving. So what now? Let it crush you or let it fuel you. You get to choose. No one's going to hand you a better life. You've got to earn it. So shut the noise show up, and go harder Good luck🫡 Your sakhiji💕`
+},
+
+{
+title:"open when you need to talk to someone but im not replying",
+content:'I UNDERSTAND THAT I MUST BE DIFFICULT NOT HEARING FROM ME RIGHT NOW AND I WANT TO APOLOGIZE FOR NOT BEING THERE AS SOON AS POSSIBLE WHEN YOU NEED SOMEONE TO TALK TO. PLEASE KNOW THAT IT'S NOT BECAUSE I DON'T CARE OR THAT I'M INTENTIONALLY IGNORING YOU. SOMETIMES LIFE GETS BUSY OR OVERWHELMING. AND I MIGHT NOT BE ABLE TO RESPOND AS QUICKLY AS I'D LIKE. BUT THAT DOESN'T MEAN I'M NOT THINKING OF YOU OR THAT I DON'T WANT TO BE THERE FOR YOU. IF YOU NEED SOMEONE TO TALK TO, PLEASE DON'T HESITATE TO REACH OUT TO YOUR FRIENDS OR EVEN TO YOUR MOM. YOU DESERVE TO HAVE SOMEONE TO LEAN ON DURING TOUGH TIMES, AND I WANT YOU TO KNOW THAT YOU'RE NOT ALONE. I'LL DO MY BEST TO GET BACK TO YOU AS SOON AS I CAN. AND IN THE MEANTIME, KNOW THAT YOU'RE IN MY THOUGHTS. TAKE CARE MY DEAR YOUR SAKHIJI💕`
+}, 
+
+{
+title: "open when you miss me",
+content:'Hello my one and only sakhaji🥹,
+Mene socha nhi tha ki aap ye letter kabhi open bhi karenge but here we are...itna attach kr diya aapko ki dear mujhe miss kr rhe hai .
+Aapko pata hai mene kahi padha tha ki jab aap kisi ko miss kr rhe ho iska matlab vo insan bhi aapko miss kr rha hai😔
+I MISS YOU TOO DEAR🥺
+Aab puchna mat kitna us din mandir meh pucha vese..answer is still thr same ..
+Itnaaaaaaaaaaaaaa..... saara(hands wide open☺️)
+Just text me lets talk lets do stupid stuff lets play something or our fav lets listen to music together 😝
+Agar meh busy hu isliye text nhi kr sakte toh np dear jaldii se free ho jaungi pakka.
+Filhal aap khud ko distract hi kr lijiye🙄.
+Okiee dear see u soon
+Missing u.. jaldi se aayi
+Just text me pleaseee
+
+Your Sakhiji💕'
+},
+
+{
+title:" open when you  are worried about the future ",
+content:'Hello my Sakhaji,
+Aree yaar ye bhi koi tension lene walli cheez hai 🤦🏻‍♀️… mujhse pucho ek baar ki
+Kya mujhe koi bhi doubt hai mahipal singh ke future meh koi bhi problem hogi?🤔
+0 %…ITTU SA BHI DOUBT NHI HAI!!!😤
+Toh jab mein ‘mahipal singh ki sakhi’ esa bol  rhi hai toh chinta kis baat ki 😇
+And ik esa kabhi kabhi feel karna normal hai but tension lena ka koi matlab nhi dear 😕
+Just relax take a deep breath and please do this metal exercise for 2mins …aab natak mat kro chup chap kariye😤
+<a href="https://youtu.be/QtE00VP4W3Y?si=HWxX8LK4Z4V6i5Ri" target="_blank">Click here</a>
+I hope you feel better after this …dont worry dear sab thik ho jayega ..you dont have to overthink🙅🏼‍♀️…and remember
+DARE GYM KARE💪🏻
+Your one and only,
+SAKHIJI💕'
+},
+
+{
+title:" open when you feel like giving up",
+content:'Don't give up on yourself
+Sometimes it feels like nothing is working. Like you're
+moving but going nowhere, stuck in a loop of doubt and
+uncertainty. You question is  if you're even on the right path
+-if there is a path at all.
+This is part of being human. The mess, the confusion, the
+moments where you don't know what you're doing. There's
+nothing wrong with you if you're feeling this way. You're
+being human.
+Remember
+<br><img src="japanese.jpg" style="width:100%; border-radius:12px; margin-top:10px;">
+One day, you'll look back at this version of yourself- the
+one who kept going even when they weren't sure why. And
+when that day comes, you'll be so proud of yourself just like how i will be at you. You'll understand that this version of you, the
+one you might not even like right now. was the one who
+laid the foundation for everything beautiful that in future
+So don't give up on yourself just because you can't see the
+full picture yet. You are finding your way, even here. And
+one day, you'll thank yourself for not giving up,
+Duniya jaye bhad me dear...take some break and restart
+I belive in you and im so so so so proud of how you always handle things.
+You know who u are and the power u hole . I know you can solve this problem also so dont give up.
+RESTART
+take care dear
+Your sakhiji💕'
+},
+
+{
+title:"open when you are sad",
+content:'Hello dear🥺
+I know today feels heavy, and I wish I could be there right now.
+If things feel too much, please remember this — you don’t have to go through anything alone.
+You are deeply cared for, and you matter so much to me.
+Even on your worst days, you’re still my favorite person.
+I’m always here. Always.
+And always remember
+<br><img src="krishna.jpg" style="width:100%; border-radius:12px; margin-top:10px;">
+Take care
+Your sakhiji💕'
+}
+
+];
+
+/* GENERATE ENVELOPES */
+const container = document.getElementById("lettersContainer");
+
+letters.forEach(item => {
+
+  let envelope = document.createElement("div");
+  envelope.className = "envelope";
+
+  let flap = document.createElement("div");
+  flap.className = "flap";
+  envelope.appendChild(flap);
+
+  let label = document.createElement("div");
+  label.className = "label";
+  label.innerText = item.title;
+  envelope.appendChild(label);
+
+  let letterDiv = document.createElement("div");
+  letterDiv.className = "letter";
+  letterDiv.innerHTML = item.content;  // FIXED (was innerText)
+
+  envelope.onclick = () => {
+    envelope.classList.toggle("open");
+    letterDiv.classList.toggle("show");
+  };
+
+  container.appendChild(envelope);
+  container.appendChild(letterDiv);
+
+});
+
+</script>
+</body>
+</html>
